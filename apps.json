@@ -1,0 +1,62 @@
+{
+  "name": "Neodym Official Source",
+  "identifier": "com.neodym.source",
+  "subtitle": "Next-Gen Hi-Res & All-in-One Streaming Music Player",
+  "description": "Official AltStore & SideStore source for Neodym — audiophile lossless music player & 100% ad-free streaming across 5 music ecosystems.",
+  "iconURL": "https://neodym.ddns.net/app-icon.png",
+  "website": "https://neodym.ddns.net",
+  "tintColor": "#2E3A47",
+  "featuredApps": [
+    "com.neodym.neodym"
+  ],
+  "apps": [
+    {
+      "name": "Neodym",
+      "bundleIdentifier": "com.neodym.neodym",
+      "developerName": "Nanda_18",
+      "subtitle": "Hi-Res Lossless & All-in-One Music Player",
+      "localizedDescription": "Neodym is a Hi-Res & lossless music player (FLAC, WAV, ALAC up to 24-bit/192kHz) and ad-free streaming hub across 5 music ecosystems (YouTube Music, Spotify, Apple Music, Deezer, and SoundCloud) — 100% free with no login required.\n\nHighlights:\n• Neodym AI Music Assistant (Neodym Smart, Gemini, ChatGPT, Claude, DeepSeek)\n• 5 Distinct UI Themes (Neodym Studio, Liquid Glass, AMOLED Pure Black, Material Tonal, Clean Minimalist)\n• Synced Lyrics (LRCLIB & local .lrc) with Bilingual AI Translation\n• Offline downloads, Artist Profiles, Listen Together, Visualizers & Data Saver Mode\n\nNote: iOS Pre-Release build (iOS 15.0+).",
+      "iconURL": "https://neodym.ddns.net/app-icon.png",
+      "tintColor": "#2E3A47",
+      "category": "entertainment",
+      "beta": false,
+      "version": "1.0.2",
+      "versionDate": "2026-12-07T15:38:23Z",
+      "versionDescription": "Neodym v1.0.2 (Build 10) — iOS Pre-Release:\n• Neodym AI Music Assistant (Multi-Provider AI)\n• 5 Real UI Styles, Dynamic Colors & Custom Photo Wallpaper\n• Rich HD Artist Profiles, Home Discovery & Data-Friendly Manual Search\n• Synced Lyrics with Bilingual AI Translation, History & Listening Stats\n• Lightweight RAM & Data Saver Optimizations",
+      "downloadURL": "https://neodym.ddns.net/Neodym_v1.0.2_iOS_prerelease.ipa",
+      "size": 11590378,
+      "minOSVersion": "15.0",
+      "versions": [
+        {
+          "version": "1.0.2",
+          "buildVersion": "10",
+          "date": "2026-12-07T15:38:23Z",
+          "localizedDescription": "Neodym v1.0.2 (Build 10) — iOS Pre-Release:\n• Neodym AI Music Assistant (Multi-Provider AI)\n• 5 Real UI Styles, Dynamic Colors & Custom Photo Wallpaper\n• Rich HD Artist Profiles, Home Discovery & Data-Friendly Manual Search\n• Synced Lyrics with Bilingual AI Translation, History & Listening Stats\n• Lightweight RAM & Data Saver Optimizations",
+          "downloadURL": "https://neodym.ddns.net/Neodym_v1.0.2_iOS_prerelease.ipa",
+          "size": 11590378,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "Neodym requires access to your media library to scan and play your local Hi-Res and lossless audio files (MP3, FLAC, WAV, ALAC, M4A).",
+          "NSLocalNetworkUsageDescription": "Neodym may use the local network to sync Listen Together music sessions with nearby friends.",
+          "NSPhotoLibraryUsageDescription": "Neodym uses your photo library only when you choose a personal custom wallpaper photo for the app background."
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "Neodym v1.0.2 iOS Pre-Release",
+      "identifier": "neodym-ios-v1.0.2-prerelease",
+      "caption": "Neodym AI, 5 UI styles, Hi-Res Lossless playback, and ad-free streaming — now available for iOS 15.0+.",
+      "date": "2026-12-07T15:38:23Z",
+      "tintColor": "#2E3A47",
+      "appID": "com.neodym.neodym",
+      "notify": true,
+      "url": "https://neodym.ddns.net"
+    }
+  ]
+}

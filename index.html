@@ -1142,36 +1142,47 @@
                     <p class="dl-sub mono">v1.0.2 (Build 10) · 11.05 MB · iOS 15.0+</p>
                   </div>
                 </div>
-                <span class="tag">Pre-Release · TrollStore</span>
+                <span class="tag">Pre-Release · Unsigned</span>
               </div>
+              <p class="dl-sub" style="margin-top:10px;" data-i18n="ios_card_note">
+                Untuk Sideloadly, SideStore / AltStore, atau TrollStore (khusus iOS 15.0–17.0 via <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).
+              </p>
             </div>
 
             <div class="dl-actions">
               <a
-                href="apple-magnifier://install?url=https%3A%2F%2Fneodym.ddns.net%2FNeodym_v1.0.2_iOS_prerelease.ipa"
-                class="btn btn-primary"
-                data-i18n="btn_trollstore"
-              >
-                Install via TrollStore
-              </a>
-              <a
                 href="./Neodym_v1.0.2_iOS_prerelease.ipa"
                 download="Neodym_v1.0.2_iOS_prerelease.ipa"
                 onclick="showToast(translations[currentLang].toast_dl_ios)"
-                class="btn btn-secondary"
+                class="btn btn-primary"
                 data-i18n="btn_ipa_dl"
               >
                 Unduh .IPA (11.05 MB)
+              </a>
+              <a
+                href="sidestore://source?url=https%3A%2F%2Fneodym.ddns.net%2Fapps.json"
+                class="btn btn-secondary"
+                data-i18n="btn_sidestore"
+              >
+                Add to SideStore
               </a>
               <button type="button" class="btn btn-secondary" onclick="openModal('modal-ios')" data-i18n="btn_ios_guide">
                 Panduan Instalasi
               </button>
             </div>
 
+            <div class="source-bar">
+              <code>https://neodym.ddns.net/apps.json</code>
+              <button type="button" class="copy-mini" onclick="copyText('https://neodym.ddns.net/apps.json', 'source')" data-i18n="btn_copy_url">
+                Salin Source
+              </button>
+            </div>
+
             <div class="dl-foot">
               <span class="mono">Neodym_v1.0.2_iOS_prerelease.ipa</span>
-              <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_trollstore">
-                Pasang TrollStore (trollstore.me) ↗
+              <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="btn-ghost mono">apps.json ↗</a>
+              <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_trollstore">
+                Panduan TrollStore ↗
               </a>
             </div>
           </div>
@@ -1214,14 +1225,14 @@
           <div class="check-row">
             <div>
               <div class="check-file mono">Neodym_v1.0.2_iOS_prerelease.ipa</div>
-              <div class="check-meta" data-i18n="sec_ipa_meta">iOS 15.0+ · 11.05 MB · Permanen via TrollStore (tanpa perbarui 7 hari)</div>
+              <div class="check-meta" data-i18n="sec_ipa_meta">iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)</div>
             </div>
             <div class="hash-box">
               <code>187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93</code>
               <button type="button" class="copy-mini" onclick="copyText('187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93', 'sha_ios')" data-i18n="copy_badge">Salin</button>
             </div>
-            <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="check-link">
-              trollstore.me ↗
+            <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="check-link mono">
+              apps.json ↗
             </a>
           </div>
         </div>
@@ -1403,7 +1414,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" data-i18n="faq_3_a">
-              Versi iOS Pre-Release (minimal iOS 15.0+) dipasang secara permanen menggunakan <strong>TrollStore</strong> sehingga tidak perlu diperbarui setiap 7 hari. Pasang TrollStore terlebih dahulu melalui <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>, lalu ketuk tombol <strong>Install via TrollStore</strong> (pastikan <em>URL Scheme</em> aktif di Pengaturan TrollStore) atau unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> dan bagikan ke TrollStore.
+              Untuk semua iOS 15.0–26+ (termasuk iOS 18 &amp; 26), unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> dan pasang lewat <strong>Sideloadly</strong>, atau tekan <strong>Add to SideStore</strong> (source <code>https://neodym.ddns.net/apps.json</code>) agar bisa install &amp; refresh otomatis lewat Wi-Fi tanpa PC. Khusus perangkat <strong>iOS 15.0–17.0</strong>, aplikasi juga dapat dipasang permanen tanpa batas 7 hari lewat <strong>TrollStore</strong> (<a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).
             </div>
           </div>
         </div>
@@ -1453,7 +1464,8 @@
           <a href="#security" data-i18n="nav_security">Keamanan</a>
           <a href="#changelog" data-i18n="nav_changelog">Update v1.0.2</a>
           <a href="#faq" data-i18n="nav_faq">FAQ</a>
-          <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer">TrollStore ↗</a>
+          <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="mono">apps.json</a>
+          <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer">TrollStore Guide ↗</a>
         </div>
       </div>
     </div>
@@ -1502,55 +1514,64 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="modal-ios-title" data-i18n="m_ios_title">Panduan Instalasi iOS (TrollStore)</h3>
+          <h3 id="modal-ios-title" data-i18n="m_ios_title">Panduan Instalasi iOS (Pre-Release)</h3>
           <p class="mono">Neodym_v1.0.2_iOS_prerelease.ipa · Build 10 · 11.05 MB · iOS 15.0+</p>
         </div>
         <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('modal-ios')">×</button>
       </div>
 
       <div class="modal-box">
-        <h4 data-i18n="m_ios_ts_title">1. Pasang TrollStore (Permanen, Tanpa Refresh 7 Hari)</h4>
-        <p data-i18n="m_ios_ts_desc">
-          TrollStore menandatangani aplikasi secara permanen di iPhone Anda tanpa batas 7 hari. Jika belum terpasang, ikuti panduan resmi di trollstore.me.
+        <h4 data-i18n="m_ios_ipa_title">1. Sideload Manual (.IPA) — Sideloadly (iOS 15–26+)</h4>
+        <p data-i18n="m_ios_ipa_desc">
+          Unduh file <code>.ipa</code> lalu pasang dari PC (Windows/macOS) memakai <a href="https://sideloadly.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">Sideloadly</a>, atau buka di SideStore / AltStore.
         </p>
-        <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="m_ios_open_ts">
-          Buka trollstore.me ↗
+        <a
+          href="./Neodym_v1.0.2_iOS_prerelease.ipa"
+          download="Neodym_v1.0.2_iOS_prerelease.ipa"
+          onclick="showToast(translations[currentLang].toast_dl_ios)"
+          class="btn btn-primary btn-sm"
+          data-i18n="m_ios_dl_ipa"
+        >
+          Unduh .IPA (11.05 MB)
         </a>
       </div>
 
       <div class="modal-box">
-        <h4 data-i18n="m_ios_ipa_title">2. Instal Neodym ke TrollStore</h4>
-        <p data-i18n="m_ios_ipa_desc">
-          Ketuk <strong>Install via TrollStore</strong> untuk pasang langsung, atau unduh file <code>.ipa</code> lalu bagikan ke aplikasi TrollStore.
+        <h4 data-i18n="m_ios_src_title">2. SideStore / AltStore Source (iOS 15–26+)</h4>
+        <p data-i18n="m_ios_src_desc">
+          Cocok untuk pengguna iOS 18 &amp; 26 agar mudah install &amp; update. Dengan <a href="https://sidestore.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">SideStore</a>, refresh 7 hari bisa langsung lewat Wi-Fi di iPhone tanpa PC.
+        </p>
+        <div class="dl-actions" style="margin-bottom:10px;">
+          <a href="sidestore://source?url=https%3A%2F%2Fneodym.ddns.net%2Fapps.json" class="btn btn-secondary btn-sm" data-i18n="btn_sidestore">Add to SideStore</a>
+          <a href="altstore://source?url=https%3A%2F%2Fneodym.ddns.net%2Fapps.json" class="btn btn-secondary btn-sm" data-i18n="btn_altstore">Add to AltStore</a>
+        </div>
+        <div class="source-bar">
+          <code>https://neodym.ddns.net/apps.json</code>
+          <button type="button" class="copy-mini" onclick="copyText('https://neodym.ddns.net/apps.json', 'source')" data-i18n="btn_copy_url">Salin Source</button>
+        </div>
+      </div>
+
+      <div class="modal-box">
+        <h4 data-i18n="m_ios_ts_title">3. TrollStore (Khusus iOS 15.0–17.0, Permanen)</h4>
+        <p data-i18n="m_ios_ts_desc">
+          Permanen tanpa batas 7 hari, khusus iOS 15.0–16.6.1, 16.7 RC, &amp; 17.0 (tidak mendukung iOS 17.0.1 / 18 / 26+). Ikuti panduan resmi di <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a> atau <a href="https://github.com/opa334/TrollStore" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub opa334</a>.
         </p>
         <div class="dl-actions">
           <a
             href="apple-magnifier://install?url=https%3A%2F%2Fneodym.ddns.net%2FNeodym_v1.0.2_iOS_prerelease.ipa"
-            class="btn btn-primary btn-sm"
+            class="btn btn-secondary btn-sm"
             data-i18n="btn_trollstore"
           >
             Install via TrollStore
           </a>
-          <a
-            href="./Neodym_v1.0.2_iOS_prerelease.ipa"
-            download="Neodym_v1.0.2_iOS_prerelease.ipa"
-            onclick="showToast(translations[currentLang].toast_dl_ios)"
-            class="btn btn-secondary btn-sm"
-            data-i18n="m_ios_dl_ipa"
-          >
-            Unduh .IPA (11.05 MB)
+          <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="m_ios_open_ts">
+            Panduan ios.cfw.guide ↗
           </a>
         </div>
       </div>
 
-      <ol class="steps-ol">
-        <li data-i18n="m_ios_s1">Pastikan <strong>TrollStore</strong> sudah terpasang di iPhone Anda melalui <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>.</li>
-        <li data-i18n="m_ios_s2">Untuk pasang 1-klik, aktifkan <strong>URL Scheme Enabled</strong> di <strong>TrollStore → Settings</strong> lalu ketuk <strong>Install via TrollStore</strong> di atas.</li>
-        <li data-i18n="m_ios_s3">Atau unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> di Safari, buka dari <strong>Downloads / Files</strong>, lalu pilih <strong>Share → TrollStore</strong>.</li>
-      </ol>
-
       <div class="modal-foot">
-        <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="m_ios_open_ts">Buka trollstore.me ↗</a>
+        <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="btn-ghost mono" data-i18n="m_ios_view_json">Lihat apps.json ↗</a>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modal-ios')" data-i18n="btn_close">Tutup</button>
       </div>
     </div>
@@ -1576,10 +1597,14 @@
         btn_android_guide: 'Panduan Instalasi',
         link_vt: 'Laporan VirusTotal ↗',
         card_ios_title: 'Neodym untuk iOS',
-        btn_trollstore: 'Install via TrollStore',
+        ios_card_note: 'Untuk Sideloadly, SideStore / AltStore, atau TrollStore (khusus iOS 15.0–17.0 via <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).',
         btn_ipa_dl: 'Unduh .IPA (11.05 MB)',
+        btn_sidestore: 'Add to SideStore',
+        btn_altstore: 'Add to AltStore',
+        btn_trollstore: 'Install via TrollStore',
+        btn_copy_url: 'Salin Source',
         btn_ios_guide: 'Panduan Instalasi',
-        link_trollstore: 'Pasang TrollStore (trollstore.me) ↗',
+        link_trollstore: 'Panduan TrollStore ↗',
         note_1: '• 100% gratis, tanpa iklan audio maupun banner',
         note_2: '• Tanpa login dan tanpa langganan',
         note_3: 'Lihat catatan rilis v1.0.2 ↓',
@@ -1587,7 +1612,7 @@
         sec_title: 'Checksum SHA-256 & Keamanan',
         sec_desc: 'Cocokkan checksum di bawah ini untuk memastikan file yang Anda unduh asli dan tidak termodifikasi.',
         sec_apk_meta: 'Android 10+ · 70.34 MB · Bersih 0/61 di VirusTotal',
-        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Permanen via TrollStore (tanpa perbarui 7 hari)',
+        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)',
         copy_badge: 'Salin',
         btn_verify_vt: 'VirusTotal ↗',
         cl_heading: 'Catatan Rilis v1.0.2',
@@ -1647,7 +1672,7 @@
         faq_2_q: 'Bagaimana cara menginstal file APK Neodym di HP Android?',
         faq_2_a: '1) Unduh <code>Neodym_v1.0.2_release.apk</code> lewat tombol Unduh APK di atas. 2) Buka file melalui notifikasi atau File Manager. 3) Jika muncul peringatan keamanan, pilih <strong>Pengaturan</strong> lalu aktifkan <strong>"Izinkan dari sumber ini / Install from Unknown Sources"</strong>. 4) Kembali dan ketuk <strong>Install</strong>.',
         faq_3_q: 'Bagaimana cara menginstal Neodym di iPhone (iOS)?',
-        faq_3_a: 'Versi iOS Pre-Release (minimal iOS 15.0+) dipasang secara permanen menggunakan <strong>TrollStore</strong> sehingga tidak perlu diperbarui setiap 7 hari. Pasang TrollStore terlebih dahulu melalui <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>, lalu ketuk tombol <strong>Install via TrollStore</strong> (pastikan <em>URL Scheme</em> aktif di Pengaturan TrollStore) atau unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> dan bagikan ke TrollStore.',
+        faq_3_a: 'Untuk semua iOS 15.0–26+ (termasuk iOS 18 & 26), unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> dan pasang lewat <strong>Sideloadly</strong>, atau tekan <strong>Add to SideStore</strong> (source <code>https://neodym.ddns.net/apps.json</code>) agar bisa install & refresh otomatis lewat Wi-Fi tanpa PC. Khusus perangkat <strong>iOS 15.0–17.0</strong>, aplikasi juga dapat dipasang permanen tanpa batas 7 hari lewat <strong>TrollStore</strong> (<a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).',
         dev_bio: 'Punya saran fitur, laporan bug, atau ingin memantau pembaruan Neodym untuk Android dan iOS? Hubungi melalui kanal resmi berikut:',
         support_title: 'Dukung Pengembangan Neodym',
         support_desc: 'Neodym dibuat gratis dan bebas iklan. Dukungan Anda membantu pengembangan fitur baru serta pemeliharaan versi Android dan iOS.',
@@ -1659,19 +1684,20 @@
         m_and_s2: 'Jika muncul peringatan keamanan, ketuk <strong>Pengaturan (Settings)</strong> lalu aktifkan <strong>"Install from Unknown Sources / Izinkan dari sumber ini"</strong>.',
         m_and_s3: 'Kembali ke layar instalasi dan ketuk <strong>Install</strong>.',
         m_and_redownload: 'Unduh Ulang APK',
-        m_ios_title: 'Panduan Instalasi iOS (TrollStore)',
-        m_ios_ts_title: '1. Pasang TrollStore (Permanen, Tanpa Refresh 7 Hari)',
-        m_ios_ts_desc: 'TrollStore menandatangani aplikasi secara permanen di iPhone Anda tanpa batas 7 hari. Jika belum terpasang, ikuti panduan resmi di trollstore.me.',
-        m_ios_open_ts: 'Buka trollstore.me ↗',
-        m_ios_ipa_title: '2. Instal Neodym ke TrollStore',
-        m_ios_ipa_desc: 'Ketuk <strong>Install via TrollStore</strong> untuk pasang langsung, atau unduh file <code>.ipa</code> lalu bagikan ke aplikasi TrollStore.',
+        m_ios_title: 'Panduan Instalasi iOS (Pre-Release)',
+        m_ios_ipa_title: '1. Sideload Manual (.IPA) — Sideloadly (iOS 15–26+)',
+        m_ios_ipa_desc: 'Unduh file <code>.ipa</code> lalu pasang dari PC (Windows/macOS) memakai <a href="https://sideloadly.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">Sideloadly</a>, atau buka di SideStore / AltStore.',
         m_ios_dl_ipa: 'Unduh .IPA (11.05 MB)',
-        m_ios_s1: 'Pastikan <strong>TrollStore</strong> sudah terpasang di iPhone Anda melalui <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>.',
-        m_ios_s2: 'Untuk pasang 1-klik, aktifkan <strong>URL Scheme Enabled</strong> di <strong>TrollStore → Settings</strong> lalu ketuk <strong>Install via TrollStore</strong> di atas.',
-        m_ios_s3: 'Atau unduh <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> di Safari, buka dari <strong>Downloads / Files</strong>, lalu pilih <strong>Share → TrollStore</strong>.',
+        m_ios_src_title: '2. SideStore / AltStore Source (iOS 15–26+)',
+        m_ios_src_desc: 'Cocok untuk pengguna iOS 18 & 26 agar mudah install & update. Dengan <a href="https://sidestore.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">SideStore</a>, refresh 7 hari bisa langsung lewat Wi-Fi di iPhone tanpa PC.',
+        m_ios_ts_title: '3. TrollStore (Khusus iOS 15.0–17.0, Permanen)',
+        m_ios_ts_desc: 'Permanen tanpa batas 7 hari, khusus iOS 15.0–16.6.1, 16.7 RC, & 17.0 (tidak mendukung iOS 17.0.1 / 18 / 26+). Ikuti panduan resmi di <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a> atau <a href="https://github.com/opa334/TrollStore" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub opa334</a>.',
+        m_ios_open_ts: 'Panduan ios.cfw.guide ↗',
+        m_ios_view_json: 'Lihat apps.json ↗',
         btn_close: 'Tutup',
         toast_sha: 'SHA-256 APK disalin ke papan klip.',
         toast_sha_ios: 'SHA-256 IPA disalin ke papan klip.',
+        toast_source: 'Source URL (apps.json) disalin ke papan klip.',
         toast_discord: 'Username Discord "raden_nanda_18" disalin.',
         toast_dl: 'Mengunduh Neodym_v1.0.2_release.apk...',
         toast_dl_ios: 'Mengunduh Neodym_v1.0.2_iOS_prerelease.ipa...'
@@ -1691,10 +1717,14 @@
         btn_android_guide: 'Install Guide',
         link_vt: 'VirusTotal Report ↗',
         card_ios_title: 'Neodym for iOS',
-        btn_trollstore: 'Install via TrollStore',
+        ios_card_note: 'For Sideloadly, SideStore / AltStore, or TrollStore (iOS 15.0–17.0 only via <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).',
         btn_ipa_dl: 'Download .IPA (11.05 MB)',
+        btn_sidestore: 'Add to SideStore',
+        btn_altstore: 'Add to AltStore',
+        btn_trollstore: 'Install via TrollStore',
+        btn_copy_url: 'Copy Source',
         btn_ios_guide: 'Install Guide',
-        link_trollstore: 'Get TrollStore (trollstore.me) ↗',
+        link_trollstore: 'TrollStore Guide ↗',
         note_1: '• 100% free with zero audio or banner ads',
         note_2: '• No account or subscription required',
         note_3: 'Read v1.0.2 release notes ↓',
@@ -1702,7 +1732,7 @@
         sec_title: 'SHA-256 Checksums & Security',
         sec_desc: 'Verify the checksums below to confirm your downloaded package is authentic and unmodified.',
         sec_apk_meta: 'Android 10+ · 70.34 MB · Clean 0/61 on VirusTotal',
-        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Permanent via TrollStore (no 7-day refresh)',
+        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)',
         copy_badge: 'Copy',
         btn_verify_vt: 'VirusTotal ↗',
         cl_heading: 'Release Notes v1.0.2',
@@ -1762,7 +1792,7 @@
         faq_2_q: 'How do I install the Neodym APK on Android?',
         faq_2_a: '1) Download <code>Neodym_v1.0.2_release.apk</code> via the Download APK button above. 2) Open the file from your notification shade or File Manager. 3) If prompted, tap <strong>Settings</strong> and enable <strong>"Allow from this source / Install from Unknown Sources"</strong>. 4) Go back and tap <strong>Install</strong>.',
         faq_3_q: 'How do I install Neodym on iPhone (iOS)?',
-        faq_3_a: 'The iOS Pre-Release build (iOS 15.0+) is installed permanently via <strong>TrollStore</strong> with no 7-day refresh needed. Install TrollStore first at <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>, then tap <strong>Install via TrollStore</strong> (with <em>URL Scheme</em> enabled in TrollStore Settings) or download <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> and share it to TrollStore.',
+        faq_3_a: 'For all iOS 15.0–26+ devices (including iOS 18 & 26), download <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> and install with <strong>Sideloadly</strong>, or tap <strong>Add to SideStore</strong> (source <code>https://neodym.ddns.net/apps.json</code>) for Wi-Fi refresh without a PC. On <strong>iOS 15.0–17.0</strong> only, you can also install permanently via <strong>TrollStore</strong> (<a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).',
         dev_bio: 'Have feature suggestions, bug reports, or want to follow Android and iOS updates? Reach out via the official channels below:',
         support_title: 'Support Neodym Development',
         support_desc: 'Neodym is free and ad-free. Your support helps fund ongoing features and maintenance for both Android and iOS.',
@@ -1774,19 +1804,20 @@
         m_and_s2: 'If prompted by Android security, tap <strong>Settings</strong> and enable <strong>"Install from Unknown Sources / Allow from this source"</strong>.',
         m_and_s3: 'Return to the installer and tap <strong>Install</strong>.',
         m_and_redownload: 'Download APK Again',
-        m_ios_title: 'iOS Installation Guide (TrollStore)',
-        m_ios_ts_title: '1. Install TrollStore (Permanent, No 7-Day Refresh)',
-        m_ios_ts_desc: 'TrollStore permanently signs apps on your iPhone with no 7-day expiration. If you do not have it yet, follow the guide at trollstore.me.',
-        m_ios_open_ts: 'Open trollstore.me ↗',
-        m_ios_ipa_title: '2. Install Neodym into TrollStore',
-        m_ios_ipa_desc: 'Tap <strong>Install via TrollStore</strong> for 1-click install, or download the <code>.ipa</code> file and share it to TrollStore.',
+        m_ios_title: 'iOS Installation Guide (Pre-Release)',
+        m_ios_ipa_title: '1. Manual Sideload (.IPA) — Sideloadly (iOS 15–26+)',
+        m_ios_ipa_desc: 'Download the <code>.ipa</code> file and install from a PC (Windows/macOS) via <a href="https://sideloadly.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">Sideloadly</a>, or open in SideStore / AltStore.',
         m_ios_dl_ipa: 'Download .IPA (11.05 MB)',
-        m_ios_s1: 'Make sure <strong>TrollStore</strong> is installed on your iPhone from <a href="https://trollstore.me" target="_blank" rel="noopener noreferrer" class="btn-ghost">trollstore.me</a>.',
-        m_ios_s2: 'For 1-click install, turn on <strong>URL Scheme Enabled</strong> in <strong>TrollStore → Settings</strong>, then tap <strong>Install via TrollStore</strong> above.',
-        m_ios_s3: 'Or download <code>Neodym_v1.0.2_iOS_prerelease.ipa</code> in Safari, open it from <strong>Downloads / Files</strong>, and choose <strong>Share → TrollStore</strong>.',
+        m_ios_src_title: '2. SideStore / AltStore Source (iOS 15–26+)',
+        m_ios_src_desc: 'Recommended for iOS 18 & 26 users for easy install & updates. With <a href="https://sidestore.io" target="_blank" rel="noopener noreferrer" class="btn-ghost">SideStore</a>, 7-day refreshes happen directly on iPhone over Wi-Fi without a PC.',
+        m_ios_ts_title: '3. TrollStore (iOS 15.0–17.0 Only, Permanent)',
+        m_ios_ts_desc: 'Permanent with no 7-day expiration, strictly for iOS 15.0–16.6.1, 16.7 RC, & 17.0 (not supported on iOS 17.0.1 / 18 / 26+). Follow the official guide at <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a> or <a href="https://github.com/opa334/TrollStore" target="_blank" rel="noopener noreferrer" class="btn-ghost">opa334 GitHub</a>.',
+        m_ios_open_ts: 'ios.cfw.guide Guide ↗',
+        m_ios_view_json: 'View apps.json ↗',
         btn_close: 'Close',
         toast_sha: 'APK SHA-256 copied to clipboard.',
         toast_sha_ios: 'IPA SHA-256 copied to clipboard.',
+        toast_source: 'Source URL (apps.json) copied to clipboard.',
         toast_discord: 'Discord username "raden_nanda_18" copied.',
         toast_dl: 'Downloading Neodym_v1.0.2_release.apk...',
         toast_dl_ios: 'Downloading Neodym_v1.0.2_iOS_prerelease.ipa...'
@@ -1884,6 +1915,7 @@
         const t = translations[currentLang];
         if (type === 'sha') showToast(t.toast_sha);
         else if (type === 'sha_ios') showToast(t.toast_sha_ios);
+        else if (type === 'source') showToast(t.toast_source);
         else if (type === 'discord') showToast(t.toast_discord);
         else showToast(text);
       };
