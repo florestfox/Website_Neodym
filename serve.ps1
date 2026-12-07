@@ -26,6 +26,7 @@ $MimeTypes = @{
   ".jpg"  = "image/jpeg"
   ".ico"  = "image/x-icon"
   ".apk"  = "application/vnd.android.package-archive"
+  ".ipa"  = "application/octet-stream"
 }
 
 try {
@@ -70,9 +71,11 @@ try {
       $ContentType = if ($MimeTypes.ContainsKey($Ext)) { $MimeTypes[$Ext] } else { "application/octet-stream" }
       $FileInfo = Get-Item -LiteralPath $FullPath
       $ExtraHeaders = ""
-      if ($Ext -eq ".apk") {
+      if ($Ext -eq ".apk" -or $Ext -eq ".ipa") {
         $FileName = [System.IO.Path]::GetFileName($FullPath)
         $ExtraHeaders = "Content-Disposition: attachment; filename=`"$FileName`"`r`n"
+      } elseif ($Ext -eq ".json") {
+        $ExtraHeaders = "Access-Control-Allow-Origin: *`r`n"
       }
 
       $Header = "HTTP/1.1 200 OK`r`nContent-Type: $ContentType`r`n$ExtraHeaders" + "Content-Length: $($FileInfo.Length)`r`nConnection: close`r`n`r`n"

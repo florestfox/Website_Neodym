@@ -12,6 +12,36 @@
           "value": "attachment; filename=\"Neodym_v1.0.2_release.apk\""
         }
       ]
+    },
+    {
+      "source": "/(.*)\\.ipa",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Neodym_v1.0.2_iOS_prerelease.ipa\""
+        }
+      ]
+    },
+    {
+      "source": "/apps.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
     }
   ]
 }
