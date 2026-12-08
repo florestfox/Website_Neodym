@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Neodym — Hi-Res Lossless & All-in-One Music Player</title>
   <meta name="description" content="Download Neodym v1.0.2 untuk Android & iOS — Pemutar musik lossless Hi-Res (FLAC, WAV, ALAC hingga 24-bit/192kHz) dan streaming 5 ekosistem musik, 100% gratis dan bebas iklan." />
-  <meta name="theme-color" content="#F6F4EE" />
+  <meta name="theme-color" content="#FAF9F5" />
   <link rel="icon" type="image/png" href="./app-icon.png" />
   <link rel="apple-touch-icon" href="./app-icon.png" />
 
@@ -15,20 +15,20 @@
 
   <style>
     :root {
-      --bg: #F6F4EE;
-      --surface: #FDFCF9;
-      --well: #EFECE4;
-      --well-hover: #E7E3D9;
-      --border: #E4E0D6;
-      --border-strong: #CEC8BA;
-      --ink: #1C2026;
-      --ink-2: #555B66;
-      --ink-3: #7E848F;
-      --accent: #2C3945;
-      --accent-hover: #1E2730;
-      --ok: #1D6648;
-      --ok-bg: #EAF4EE;
-      --ok-border: #C4E0D0;
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --well: #F2EFE8;
+      --well-hover: #E9E5DC;
+      --border: #E5E1D8;
+      --border-strong: #CCC6B8;
+      --ink: #181B20;
+      --ink-2: #525864;
+      --ink-3: #7A808C;
+      --accent: #263440;
+      --accent-hover: #19232C;
+      --ok: #196446;
+      --ok-bg: #ECF6F0;
+      --ok-border: #C2DFCE;
       --warn: #92400E;
       --warn-bg: #FEF3C7;
       --warn-border: #F59E0B;
@@ -39,7 +39,7 @@
       --radius-lg: 16px;
       --radius-md: 11px;
       --radius-sm: 8px;
-      --shadow-card: 0 1px 2px rgba(28, 32, 38, 0.04), 0 6px 20px -12px rgba(28, 32, 38, 0.08);
+      --shadow-card: 0 1px 2px rgba(24, 27, 32, 0.04), 0 6px 20px -12px rgba(24, 27, 32, 0.08);
     }
 
     *, *::before, *::after {
@@ -55,13 +55,18 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       line-height: 1.6;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     a {
@@ -71,6 +76,7 @@
 
     code, .mono {
       font-family: var(--mono);
+      overflow-wrap: anywhere;
     }
 
     .serif {
@@ -89,7 +95,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(246, 244, 238, 0.9);
+      background: rgba(250, 249, 245, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -325,7 +331,7 @@
     /* Mobile Platform Switcher */
     .platform-tabs {
       display: none;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--well);
@@ -374,12 +380,19 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .dl-top {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+    }
+
+    .dl-top > div {
+      min-width: 0;
     }
 
     .dl-icon {
@@ -474,11 +487,13 @@
       flex-direction: column;
       gap: 8px;
       margin-top: auto;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .dl-secondary-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -563,6 +578,8 @@
       background: var(--well);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .source-bar code {
@@ -662,6 +679,8 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .check-top {
@@ -669,6 +688,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
+    }
+
+    .check-top > div {
+      min-width: 0;
     }
 
     .check-file {
@@ -694,6 +718,7 @@
       border-radius: var(--radius-sm);
       padding: 8px 8px 8px 11px;
       min-width: 0;
+      max-width: 100%;
     }
 
     .hash-box code {
@@ -721,10 +746,14 @@
 
     .cl-item {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 270px minmax(0, 1fr);
       gap: 28px;
       padding: 26px 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    .cl-item > * {
+      min-width: 0;
     }
 
     .cl-num {
@@ -789,6 +818,7 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-card);
+      min-width: 0;
     }
 
     .feature-roman {
@@ -920,11 +950,15 @@
 
     .dev-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 28px;
       align-items: start;
       padding-bottom: 34px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .dev-grid > * {
+      min-width: 0;
     }
 
     .dev-info h2 {
@@ -1159,10 +1193,11 @@
     @media (max-width: 860px) {
       .platform-tabs {
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .download-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .download-grid[data-mobile-tab="android"] .dl-card[data-platform="ios"],
@@ -1173,11 +1208,11 @@
       .check-list,
       .feature-grid,
       .dev-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .cl-item {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
     }
@@ -1196,25 +1231,25 @@
       }
 
       .hero {
-        padding: 32px 0 42px;
+        padding: 28px 0 40px;
       }
 
       .hero-intro {
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .hero-identity {
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
 
       .hero-icon {
-        width: 50px;
-        height: 50px;
+        width: 48px;
+        height: 48px;
         border-radius: 12px;
       }
 
       .hero h1 {
-        font-size: 31px;
+        font-size: 30px;
       }
 
       .hero-lead {
@@ -1222,11 +1257,11 @@
       }
 
       .dl-card {
-        padding: 20px;
+        padding: 18px;
       }
 
       .spec-strip {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .spec-item {
@@ -1240,7 +1275,7 @@
       }
 
       section {
-        padding: 48px 0;
+        padding: 46px 0;
       }
 
       .section-head {
@@ -1254,7 +1289,7 @@
 
       .social-row {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .social-row > :last-child {
@@ -1280,13 +1315,10 @@
       }
     }
 
-    @media (max-width: 400px) {
-      .dl-secondary-row {
-        grid-template-columns: 1fr;
-      }
-
+    @media (max-width: 340px) {
+      .dl-secondary-row,
       .social-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -1366,7 +1398,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
             </svg>
-            <span>iOS (Pre-Release)</span>
+            <span>iOS</span>
           </button>
         </div>
 
