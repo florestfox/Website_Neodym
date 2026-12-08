@@ -358,6 +358,18 @@
       color: var(--ok);
     }
 
+    .tag-warn {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .vt-updated {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
     .dl-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1101,7 +1113,7 @@
                     <p class="dl-sub mono">v1.0.2 (Build 1.0.2+10) · 70.34 MB · Android 10+</p>
                   </div>
                 </div>
-                <span class="tag tag-ok">VirusTotal 0/61</span>
+                <span id="vt-badge-android" class="tag tag-ok">VirusTotal 0/67</span>
               </div>
             </div>
 
@@ -1121,7 +1133,7 @@
 
             <div class="dl-foot">
               <span class="mono">Neodym_v1.0.2_release.apk</span>
-              <a href="https://www.virustotal.com/gui/file/a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_vt">
+              <a id="vt-link-android-card" href="https://www.virustotal.com/gui/file/a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_vt">
                 Laporan VirusTotal ↗
               </a>
             </div>
@@ -1142,7 +1154,7 @@
                     <p class="dl-sub mono">v1.0.2 (Build 10) · 11.05 MB · iOS 15.0+</p>
                   </div>
                 </div>
-                <span class="tag">Pre-Release · Unsigned</span>
+                <span id="vt-badge-ios" class="tag tag-ok">Pre-Release · VT 0/65</span>
               </div>
               <p class="dl-sub" style="margin-top:10px;" data-i18n="ios_card_note">
                 Untuk Sideloadly, SideStore / AltStore, atau TrollStore (khusus iOS 15.0–17.0 via <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost">ios.cfw.guide</a>).
@@ -1180,6 +1192,9 @@
 
             <div class="dl-foot">
               <span class="mono">Neodym_v1.0.2_iOS_prerelease.ipa</span>
+              <a id="vt-link-ios-card" href="https://www.virustotal.com/gui/file/187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_vt">
+                Laporan VirusTotal ↗
+              </a>
               <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="btn-ghost mono">apps.json ↗</a>
               <a href="https://ios.cfw.guide/installing-trollstore/" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-i18n="link_trollstore">
                 Panduan TrollStore ↗
@@ -1210,32 +1225,33 @@
         <div class="table-wrap">
           <div class="check-row">
             <div>
-              <div class="check-file mono">Neodym_v1.0.2_release.apk</div>
-              <div class="check-meta" data-i18n="sec_apk_meta">Android 10+ · 70.34 MB · Bersih 0/61 di VirusTotal</div>
+              <div id="vt-file-android" class="check-file mono">Neodym_v1.0.2_release.apk</div>
+              <div id="vt-meta-android" class="check-meta" data-i18n="sec_apk_meta">Android 10+ · 70.34 MB · Bersih 0/67 di VirusTotal</div>
             </div>
             <div class="hash-box">
-              <code>a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42</code>
-              <button type="button" class="copy-mini" onclick="copyText('a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42', 'sha')" data-i18n="copy_badge">Salin</button>
+              <code id="vt-hash-android">a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42</code>
+              <button type="button" class="copy-mini" onclick="copyText(document.getElementById('vt-hash-android').textContent, 'sha')" data-i18n="copy_badge">Salin</button>
             </div>
-            <a href="https://www.virustotal.com/gui/file/a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42" target="_blank" rel="noopener noreferrer" class="check-link" data-i18n="btn_verify_vt">
+            <a id="vt-link-android" href="https://www.virustotal.com/gui/file/a0c10a9f37fbb2a19a6a696f86688f41e65c96f319fed0f4ccd096e98d1ebf42" target="_blank" rel="noopener noreferrer" class="check-link" data-i18n="btn_verify_vt">
               VirusTotal ↗
             </a>
           </div>
 
           <div class="check-row">
             <div>
-              <div class="check-file mono">Neodym_v1.0.2_iOS_prerelease.ipa</div>
-              <div class="check-meta" data-i18n="sec_ipa_meta">iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)</div>
+              <div id="vt-file-ios" class="check-file mono">Neodym_v1.0.2_iOS_prerelease.ipa</div>
+              <div id="vt-meta-ios" class="check-meta" data-i18n="sec_ipa_meta">iOS 15.0+ · 11.05 MB · Bersih 0/65 di VirusTotal</div>
             </div>
             <div class="hash-box">
-              <code>187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93</code>
-              <button type="button" class="copy-mini" onclick="copyText('187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93', 'sha_ios')" data-i18n="copy_badge">Salin</button>
+              <code id="vt-hash-ios">187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93</code>
+              <button type="button" class="copy-mini" onclick="copyText(document.getElementById('vt-hash-ios').textContent, 'sha_ios')" data-i18n="copy_badge">Salin</button>
             </div>
-            <a href="./apps.json" target="_blank" rel="noopener noreferrer" class="check-link mono">
-              apps.json ↗
+            <a id="vt-link-ios" href="https://www.virustotal.com/gui/file/187b978ba335a29280bbd4f32ff23f9f4bd900fc59560ddbc6f30f96e136ef93" target="_blank" rel="noopener noreferrer" class="check-link" data-i18n="btn_verify_vt">
+              VirusTotal ↗
             </a>
           </div>
         </div>
+        <p id="vt-updated-at" class="vt-updated mono"></p>
       </div>
     </section>
 
@@ -1394,7 +1410,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" data-i18n="faq_1_a">
-              Ya, 100% gratis dan bebas iklan—tidak ada iklan audio, banner, pop-up, maupun langganan tersembunyi. File rilis resmi APK Neodym v1.0.2 telah dicek di VirusTotal dengan hasil bersih <strong>0/61 vendor keamanan</strong>.
+              Ya, 100% gratis dan bebas iklan—tidak ada iklan audio, banner, pop-up, maupun langganan tersembunyi. File rilis resmi APK dan IPA Neodym v1.0.2 dipindai otomatis lewat VirusTotal API dengan hasil bersih (<strong>0/67 APK</strong> &amp; <strong>0/65 IPA</strong>).
             </div>
           </div>
 
@@ -1611,8 +1627,8 @@
         sec_kicker: 'Verifikasi Integritas',
         sec_title: 'Checksum SHA-256 & Keamanan',
         sec_desc: 'Cocokkan checksum di bawah ini untuk memastikan file yang Anda unduh asli dan tidak termodifikasi.',
-        sec_apk_meta: 'Android 10+ · 70.34 MB · Bersih 0/61 di VirusTotal',
-        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)',
+        sec_apk_meta: 'Android 10+ · 70.34 MB · Bersih 0/67 di VirusTotal',
+        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Bersih 0/65 di VirusTotal',
         copy_badge: 'Salin',
         btn_verify_vt: 'VirusTotal ↗',
         cl_heading: 'Catatan Rilis v1.0.2',
@@ -1668,7 +1684,7 @@
         f3_4: '<strong>Utilitas:</strong> Android Auto, Anti-Screenshot, Sleep Timer, Music Alarm, Share Kartu PNG, & Backup Database.',
         faq_heading: 'Pertanyaan Umum',
         faq_1_q: 'Apakah Neodym benar-benar gratis, aman, dan tanpa iklan?',
-        faq_1_a: 'Ya, 100% gratis dan bebas iklan—tidak ada iklan audio, banner, pop-up, maupun langganan tersembunyi. File rilis resmi APK Neodym v1.0.2 telah dicek di VirusTotal dengan hasil bersih <strong>0/61 vendor keamanan</strong>.',
+        faq_1_a: 'Ya, 100% gratis dan bebas iklan—tidak ada iklan audio, banner, pop-up, maupun langganan tersembunyi. File rilis resmi APK dan IPA Neodym v1.0.2 dipindai otomatis lewat VirusTotal API dengan hasil bersih (<strong>0/67 APK</strong> & <strong>0/65 IPA</strong>).',
         faq_2_q: 'Bagaimana cara menginstal file APK Neodym di HP Android?',
         faq_2_a: '1) Unduh <code>Neodym_v1.0.2_release.apk</code> lewat tombol Unduh APK di atas. 2) Buka file melalui notifikasi atau File Manager. 3) Jika muncul peringatan keamanan, pilih <strong>Pengaturan</strong> lalu aktifkan <strong>"Izinkan dari sumber ini / Install from Unknown Sources"</strong>. 4) Kembali dan ketuk <strong>Install</strong>.',
         faq_3_q: 'Bagaimana cara menginstal Neodym di iPhone (iOS)?',
@@ -1731,8 +1747,8 @@
         sec_kicker: 'Integrity Verification',
         sec_title: 'SHA-256 Checksums & Security',
         sec_desc: 'Verify the checksums below to confirm your downloaded package is authentic and unmodified.',
-        sec_apk_meta: 'Android 10+ · 70.34 MB · Clean 0/61 on VirusTotal',
-        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Unsigned (Sideloadly / SideStore / AltStore / TrollStore 15.0–17.0)',
+        sec_apk_meta: 'Android 10+ · 70.34 MB · Clean 0/67 on VirusTotal',
+        sec_ipa_meta: 'iOS 15.0+ · 11.05 MB · Clean 0/65 on VirusTotal',
         copy_badge: 'Copy',
         btn_verify_vt: 'VirusTotal ↗',
         cl_heading: 'Release Notes v1.0.2',
@@ -1788,7 +1804,7 @@
         f3_4: '<strong>Utilities:</strong> Android Auto, Anti-Screenshot, Sleep Timer, Music Alarm, PNG Song Cards, & Database Backup.',
         faq_heading: 'Frequently Asked Questions',
         faq_1_q: 'Is Neodym really free, safe, and ad-free?',
-        faq_1_a: 'Yes—100% free and ad-free with no audio ads, banners, pop-ups, or hidden subscriptions. The official v1.0.2 Android APK is verified clean on VirusTotal with <strong>0/61 security vendors</strong>.',
+        faq_1_a: 'Yes—100% free and ad-free with no audio ads, banners, pop-ups, or hidden subscriptions. Official Neodym v1.0.2 APK and IPA releases are automatically scanned via the VirusTotal API with clean results (<strong>0/67 APK</strong> & <strong>0/65 IPA</strong>).',
         faq_2_q: 'How do I install the Neodym APK on Android?',
         faq_2_a: '1) Download <code>Neodym_v1.0.2_release.apk</code> via the Download APK button above. 2) Open the file from your notification shade or File Manager. 3) If prompted, tap <strong>Settings</strong> and enable <strong>"Allow from this source / Install from Unknown Sources"</strong>. 4) Go back and tap <strong>Install</strong>.',
         faq_3_q: 'How do I install Neodym on iPhone (iOS)?',
@@ -1825,6 +1841,96 @@
     };
 
     let currentLang = 'id';
+    let vtCache = null;
+
+    function formatMb(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function formatVtDate(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString(currentLang === 'id' ? 'id-ID' : 'en-US', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function renderVirusTotal(data) {
+      if (!data || !data.files) return;
+      const isId = currentLang === 'id';
+
+      const applyEntry = (key, platformLabel, badgePrefix) => {
+        const item = data.files[key];
+        if (!item) return;
+        const flagged = (item.malicious || 0) + (item.suspicious || 0);
+        const total = item.total || 0;
+        const badgeEl = document.getElementById('vt-badge-' + key);
+        const fileEl = document.getElementById('vt-file-' + key);
+        const metaEl = document.getElementById('vt-meta-' + key);
+        const hashEl = document.getElementById('vt-hash-' + key);
+        const linkEl = document.getElementById('vt-link-' + key);
+        const cardLinkEl = document.getElementById('vt-link-' + key + '-card');
+
+        if (badgeEl) {
+          badgeEl.classList.remove('tag-ok', 'tag-warn');
+          if (item.status === 'clean' && total > 0) {
+            badgeEl.classList.add('tag-ok');
+            badgeEl.textContent = badgePrefix + '0/' + total;
+          } else if (item.status === 'flagged') {
+            badgeEl.classList.add('tag-warn');
+            badgeEl.textContent = badgePrefix + flagged + '/' + total;
+          } else {
+            badgeEl.textContent = badgePrefix + (isId ? 'Memindai...' : 'Pending');
+          }
+        }
+        if (fileEl && item.filename) fileEl.textContent = item.filename;
+        if (hashEl && item.sha256) hashEl.textContent = item.sha256;
+        if (linkEl && item.reportUrl) linkEl.href = item.reportUrl;
+        if (cardLinkEl && item.reportUrl) cardLinkEl.href = item.reportUrl;
+        if (metaEl) {
+          const sizeStr = item.size ? formatMb(item.size) : '';
+          let statusStr = isId ? 'Menunggu hasil VirusTotal' : 'Pending VirusTotal scan';
+          if (item.status === 'clean' && total > 0) {
+            statusStr = isId
+              ? 'Bersih 0/' + total + ' di VirusTotal'
+              : 'Clean 0/' + total + ' on VirusTotal';
+          } else if (item.status === 'flagged') {
+            statusStr = isId
+              ? flagged + '/' + total + ' terdeteksi di VirusTotal'
+              : flagged + '/' + total + ' flagged on VirusTotal';
+          }
+          metaEl.textContent = [platformLabel, sizeStr, statusStr].filter(Boolean).join(' · ');
+        }
+      };
+
+      applyEntry('android', 'Android 10+', 'VirusTotal ');
+      applyEntry('ios', 'iOS 15.0+', 'Pre-Release · VT ');
+
+      const updEl = document.getElementById('vt-updated-at');
+      if (updEl && data.updatedAt) {
+        const formatted = formatVtDate(data.updatedAt);
+        updEl.textContent = isId
+          ? 'Pemindaian otomatis VirusTotal terakhir: ' + formatted
+          : 'Last automated VirusTotal scan: ' + formatted;
+      }
+    }
+
+    function loadVirusTotal() {
+      fetch('./virustotal.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data) {
+            vtCache = data;
+            renderVirusTotal(data);
+          }
+        })
+        .catch(() => {});
+    }
 
     function setLanguage(lang) {
       if (!translations[lang]) return;
@@ -1840,6 +1946,8 @@
 
       document.getElementById('btn-lang-id').classList.toggle('active', lang === 'id');
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+      if (vtCache) renderVirusTotal(vtCache);
 
       try {
         localStorage.setItem('neodym_lang', lang);
@@ -1949,6 +2057,7 @@
         const saved = localStorage.getItem('neodym_lang');
         if (saved === 'en' || saved === 'id') setLanguage(saved);
       } catch (e) {}
+      loadVirusTotal();
     });
   </script>
 </body>
