@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 Automated VirusTotal v3 scanner for Neodym release packages (*.apk, *.ipa).
+Supports both local repository artifacts and remote Google Drive APK releases
+(for packages > 100 MB that exceed GitHub's file size limit).
 Reads VIRUSTOTAL_API_KEY from the environment (never stored in the repository)
 and writes public-safe scan summaries to virustotal.json.
 """
@@ -8,12 +10,17 @@ and writes public-safe scan summaries to virustotal.json.
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
+import http.cookiejar
 import json
 import mimetypes
 import os
+import re
 import sys
+import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timezone
@@ -22,7 +29,13 @@ from pathlib import Path
 VT_BASE = "https://www.virustotal.com/api/v3"
 DIRECT_UPLOAD_LIMIT = 32 * 1024 * 1024  # 32 MB
 POLL_INTERVAL_SEC = 15
-POLL_TIMEOUT_SEC = 300
+POLL_TIMEOUT_SEC = 420
+
+# Remote Android APK hosted on Google Drive (used when APK > 100 MB)
+REMOTE_ANDROID_APK = {
+    "filename": "Neodym_v1.0.4_release.apk",
+    "gdrive_file_id": "1zLFrdetbJT_9hWSR8O1FimHJZMo5s4V8",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -33,19 +46,73 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def download_gdrive_file(file_id: str, dest: Path) -> bool:
+    """Download a public Google Drive file, handling large-file virus scan confirmation."""
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    opener.addheaders = [("User-Agent", "Mozilla/5.0 (compatible; NeodymVTScanner/1.0)")]
+
+    direct_url = f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+    print(f"[*] Downloading remote APK from Google Drive ({dest.name})...")
+
+    def fetch_to_file(url: str) -> tuple[bool, str | None]:
+        req = urllib.request.Request(url)
+        with opener.open(req, timeout=300) as resp:
+            ctype = resp.headers.get("Content-Type", "").lower()
+            if "text/html" in ctype:
+                page = resp.read().decode("utf-8", errors="replace")
+                return False, page
+            with dest.open("wb") as out:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+            return True, None
+
+    try:
+        ok, page = fetch_to_file(direct_url)
+        if not ok and page:
+            action_match = re.search(r'<form[^>]+id="download-form"[^>]+action="([^"]+)"', page)
+            action = html_lib.unescape(action_match.group(1)) if action_match else "https://drive.usercontent.google.com/download"
+            params: dict[str, str] = {}
+            for name, val in re.findall(r'<input[^>]+type="hidden"[^>]+name="([^"]+)"[^>]+value="([^"]*)"', page):
+                params[name] = html_lib.unescape(val)
+            if not params:
+                params = {"id": file_id, "export": "download", "confirm": "t"}
+            confirm_url = f"{action}?{urllib.parse.urlencode(params)}"
+            ok, _ = fetch_to_file(confirm_url)
+            if not ok:
+                print("  [!] Google Drive returned HTML instead of binary file.", file=sys.stderr)
+                return False
+    except Exception as exc:
+        print(f"  [!] Failed to download from Google Drive: {exc}", file=sys.stderr)
+        return False
+
+    with dest.open("rb") as f:
+        magic = f.read(4)
+    if magic != b"PK\x03\x04":
+        print(f"  [!] Downloaded file is not a valid APK/ZIP archive (header={magic!r}).", file=sys.stderr)
+        return False
+
+    print(f"  [+] Downloaded {dest.name} ({dest.stat().st_size:,} bytes)")
+    return True
+
+
 def vt_request(
     url: str,
     api_key: str,
     method: str = "GET",
     data: bytes | None = None,
     headers: dict[str, str] | None = None,
+    timeout: int = 120,
 ) -> tuple[int, dict]:
     req_headers = {"x-apikey": api_key, "accept": "application/json"}
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = resp.read().decode("utf-8")
             return resp.status, json.loads(body) if body else {}
     except urllib.error.HTTPError as e:
@@ -90,6 +157,7 @@ def upload_and_wait(path: Path, api_key: str) -> bool:
         method="POST",
         data=body,
         headers={"Content-Type": content_type},
+        timeout=300,
     )
     if status not in (200, 201) or "data" not in resp:
         print(f"  [!] Upload failed for {path.name}: HTTP {status}", file=sys.stderr)
@@ -121,7 +189,6 @@ def parse_file_report(path: Path, digest: str, resp: dict) -> dict:
     suspicious = int(stats.get("suspicious", 0))
     undetected = int(stats.get("undetected", 0))
     harmless = int(stats.get("harmless", 0))
-    # Count only engines that returned a verdict (matches VirusTotal UI denominator)
     total = malicious + suspicious + undetected + harmless
 
     ts = attrs.get("last_analysis_date")
@@ -206,13 +273,25 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     files_data: dict[str, dict] = {}
 
-    apk = find_latest_file(root, ".apk")
-    if apk:
-        files_data["android"] = scan_artifact(apk, api_key)
+    scanned_android = False
+    with tempfile.TemporaryDirectory(prefix="neodym_vt_") as tmpdir:
+        remote_id = REMOTE_ANDROID_APK.get("gdrive_file_id", "").strip()
+        remote_name = REMOTE_ANDROID_APK.get("filename", "").strip()
+        if remote_id and remote_name:
+            remote_path = Path(tmpdir) / remote_name
+            if download_gdrive_file(remote_id, remote_path):
+                files_data["android"] = scan_artifact(remote_path, api_key)
+                scanned_android = True
+
+        if not scanned_android:
+            apk = find_latest_file(root, ".apk")
+            if apk:
+                files_data["android"] = scan_artifact(apk, api_key)
+                scanned_android = True
 
     ipa = find_latest_file(root, ".ipa")
     if ipa:
-        if apk:
+        if scanned_android:
             time.sleep(2)  # Respect free-tier rate limit (4 req/min)
         files_data["ios"] = scan_artifact(ipa, api_key)
 
