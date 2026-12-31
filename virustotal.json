@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-31T11:27:47Z",
+  "updatedAt": "2026-12-31T12:13:37Z",
   "files": {
     "android": {
       "filename": "Neodym_v1.0.4_release.apk",
-      "sha256": "",
+      "sha256": "cf60cd491e792e53bc9892ead7aa69d003f3c171b182320f9ab9337e0c846191",
       "size": 118667481,
-      "status": "pending",
+      "status": "clean",
       "malicious": 0,
       "suspicious": 0,
-      "undetected": 0,
+      "undetected": 57,
       "harmless": 0,
-      "total": 0,
-      "lastAnalysisDate": null,
-      "reportUrl": ""
+      "total": 57,
+      "lastAnalysisDate": "2026-12-31T12:09:16Z",
+      "reportUrl": "https://www.virustotal.com/gui/file/cf60cd491e792e53bc9892ead7aa69d003f3c171b182320f9ab9337e0c846191"
     },
     "ios": {
       "filename": "Neodym_v1.0.2_iOS_prerelease.ipa",
